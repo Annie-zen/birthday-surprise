@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Surprise ♡</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg, #080b20, #17102e, #101d3b);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#a78bfa 1px, transparent 1px);
+  background-size: 70px 70px, 110px 110px;
+  background-position: 0 0, 35px 40px;
+  opacity: .35;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  padding: 55px 18px 40px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.tag {
+  color: #c4b5fd;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 48px);
+  color: #e9d5ff;
+  text-shadow: 0 0 22px #a855f7;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.divider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #818cf8, #e879f9);
+  margin: 0 auto 30px;
+  border-radius: 10px;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 22px;
+  color: #ddd6fe;
+}
+
+.characters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.character {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(196,181,253,.25);
+  border-radius: 20px;
+  padding: 23px 10px;
+  color: white;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 5px 25px rgba(0,0,0,.2);
+}
+
+.character:hover {
+  transform: translateY(-7px);
+  background: rgba(139,92,246,.2);
+  border-color: #c4b5fd;
+  box-shadow: 0 0 22px rgba(168,85,247,.35);
+}
+
+.avatar {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  font-size: 43px;
+  border: 2px solid rgba(255,255,255,.35);
+}
+
+.luffy { background: linear-gradient(135deg,#a52a2a,#f59e0b); }
+.robin { background: linear-gradient(135deg,#4338ca,#db7bcf); }
+.zoro { background: linear-gradient(135deg,#14532d,#16a34a); }
+.anny { background: linear-gradient(135deg,#312e81,#c084fc); }
+
+.character h3 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.character p {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.hint {
+  margin-top: 25px;
+  color: #c4b5fd;
+  font-size: 13px;
+}
+
+.footer {
+  margin-top: 45px;
+  color: #a5b4fc;
+  font-size: 14px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 5;
+}
+
+.modal.show {
+  display: flex;
+  animation: fade .3s ease;
+}
+
+.message-box {
+  width: 100%;
+  max-width: 390px;
+  background: linear-gradient(145deg,#21163e,#111d3b);
+  border: 1px solid #a78bfa;
+  border-radius: 24px;
+  padding: 32px 23px;
+  box-shadow: 0 0 35px rgba(168,85,247,.4);
+  animation: pop .35s ease;
+}
+
+.message-icon {
+  font-size: 45px;
+  margin-bottom: 12px;
+}
+
+.message-box h2 {
+  font-size: 25px;
+  color: #e9d5ff;
+  margin-bottom: 18px;
+}
+
+.message-box p {
+  color: #f1f5f9;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.close {
+  margin-top: 25px;
+  background: linear-gradient(90deg,#7c3aed,#6366f1);
+  border: none;
+  border-radius: 30px;
+  color: white;
+  padding: 12px 30px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.close:hover {
+  opacity: .8;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop {
+  from { transform: scale(.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media(max-width:380px) {
+  .characters { gap: 10px; }
+  .avatar { width: 75px; height: 75px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="container">
+
+  <div class="tag">✦ A SPECIAL DAY ✦</div>
+
+  <h1>A Little Birthday<br>Surprise Just for You ♡</h1>
+
+  <p class="subtitle">
+    A little surprise, a few special wishes<br>
+    and some familiar faces waiting for you. ✨
+  </p>
+
+  <div class="divider"></div>
+
+  <h2>Choose Your Birthday Messenger ♡</h2>
+
+  <section class="characters">
+
+    <button class="character" onclick="showMessage('luffy')">
+      <div class="avatar luffy">🍖</div>
+      <h3>Monkey D. Luffy</h3>
+      <p>Straw Hat Captain</p>
+    </button>
+
+    <button class="character" onclick="showMessage('robin')">
+      <div class="avatar robin">🌸</div>
+      <h3>Nico Robin</h3>
+      <p>Archaeologist</p>
+    </button>
+
+    <button class="character" onclick="showMessage('zoro')">
+      <div class="avatar zoro">⚔️</div>
+      <h3>Roronoa Zoro</h3>
+      <p>Swordsman</p>
+    </button>
+
+    <button class="character" onclick="showMessage('anny')">
+      <div class="avatar anny">🎀</div>
+      <h3>Anny</h3>
+      <p>Your special messenger ♡</p>
+    </button>
+
+  </section>
+
+  <p class="hint">
+    ✨ Tap on any character to reveal their message ✨
+  </p>
+
+  <div class="footer">
+    Made with love ♡ Just for you.
+    <br><br>
+    Once again, Happy Birthday! 🎂
+  </div>
+
+</main>
+
+<div class="modal" id="messageModal" onclick="outsideClose(event)">
+  <div class="message-box">
+    <div class="message-icon" id="messageIcon">🎂</div>
+    <h2 id="messageTitle">Birthday Wish</h2>
+    <p id="messageText"></p>
+    <button class="close" onclick="closeMessage()">Close ♡</button>
+  </div>
+</div>
+
+<script>
+const messages = {
+
+  luffy: {
+    icon: "🍖",
+    title: "Luffy says...",
+    text: "Happy Birthday! May your life be as exciting as an adventure with the Straw Hat crew! ♡"
+  },
+
+  robin: {
+    icon: "🌸",
+    title: "Robin says...",
+    text: "Happy Birthday! I'm genuinely happy to have you in my life. I hope you always keep smiling. ♡"
+  },
+
+  zoro: {
+    icon: "⚔️",
+    title: "Zoro says...",
+    text: "Happy Birthday! May your journey through life this year be amazing. Best of luck! 🍀"
+  },
+
+  anny: {
+    icon: "🎀",
+    title: "Anny says...",
+    text: "Happy Birthday, my man! You made me smile without even trying. Your presence itself is something special. Keep smiling! Happy Birthday! ♡"
+  }
+
+};
+
+function showMessage(character) {
+  const message = messages[character];
+
+  document.getElementById("messageIcon").textContent = message.icon;
+  document.getElementById("messageTitle").textContent = message.title;
+  document.getElementById("messageText").textContent = message.text;
+
+  document.getElementById("messageModal").classList.add("show");
+}
+
+function closeMessage() {
+  document.getElementById("messageModal").classList.remove("show");
+}
+
+function outsideClose(event) {
+  if (event.target.id === "messageModal") {
+    closeMessage();
+  }
+}
+</script>
+
+</body>
+  </html>
+    
